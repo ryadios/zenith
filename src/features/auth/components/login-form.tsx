@@ -42,7 +42,7 @@ export function LoginForm() {
             {
                 email: values.email,
                 password: values.password,
-                callbackURL: "/",
+                callbackURL: "/dashboard",
             },
             {
                 onError: (ctx) => {
@@ -59,7 +59,7 @@ export function LoginForm() {
             await authClient.signIn.social(
                 {
                     provider,
-                    callbackURL: "/",
+                    callbackURL: "/dashboard",
                 },
                 {
                     onError: () => {

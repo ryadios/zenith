@@ -52,12 +52,12 @@ export function SignupForm() {
                 name: values.email,
                 email: values.email,
                 password: values.password,
-                callbackURL: "/",
+                callbackURL: "/dashboard",
             },
 
             {
                 // required since better-auth signup callback isn't working
-                onSuccess: () => router.push("/"),
+                onSuccess: () => router.push("/dashboard"),
                 onError: (ctx) => {
                     toast.error(ctx.error.message);
                 },
@@ -71,7 +71,7 @@ export function SignupForm() {
             await authClient.signIn.social(
                 {
                     provider,
-                    callbackURL: "/",
+                    callbackURL: "/dashboard",
                 },
                 {
                     onError: () => {
